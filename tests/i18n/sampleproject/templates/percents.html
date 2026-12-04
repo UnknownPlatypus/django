@@ -10,3 +10,6 @@
 
 {% translate "1 percent sign %, 2 percent signs %%, 3 percent signs %%%" %}
 {% blocktranslate with name="Simon" %}{{name}} says: 1 percent sign %, 2 percent signs %%{% endblocktranslate %}
+
+{{ _("Constant with a percent % symbol") }}
+{{ value|default:_("Filter argument with a percent % symbol") }}

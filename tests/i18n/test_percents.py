@@ -73,6 +73,10 @@ class ExtractingStringsWithPercentSigns(POFileAssertionMixin, FrenchTestCase):
             "%(name)s says: 1 percent sign %%, 2 percent signs %%%%", self.po_contents
         )
 
+    def test_constant_with_percent_symbol(self):
+        self.assertMsgId("Constant with a percent %% symbol", self.po_contents)
+        self.assertMsgId("Filter argument with a percent %% symbol", self.po_contents)
+
 
 class RenderingTemplatesWithPercentSigns(FrenchTestCase):
     """
@@ -190,3 +194,19 @@ class RenderingTemplatesWithPercentSigns(FrenchTestCase):
             block_tpl.render(Context({"name": "Django"})),
             "Django dit: 1 pour cent signe %, deux signes de pourcentage %%",
         )
+
+    def test_translates_constant_with_percent_symbol(self):
+        tpl = Template('{{ _("Constant with a percent % symbol") }}')
+        self.assertEqual(
+            tpl.render(Context({})), "Constante avec un symbole % pour cent"
+        )
+        tpl = Template(
+            '{{ value|default:_("Filter argument with a percent % symbol") }}'
+        )
+        self.assertEqual(
+            tpl.render(Context({})), "Argument de filtre avec un symbole % pour cent"
+        )
+
+    def test_untranslated_constant_with_percent_symbol(self):
+        tpl = Template('{{ _("Untranslated 100%") }}')
+        self.assertEqual(tpl.render(Context({})), "Untranslated 100%")
